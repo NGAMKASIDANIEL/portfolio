@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngamkasi Nzubechukwu Daniel — Mobile App Trainee Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="brand">NGAMKASI DANIEL</a>
+      <button id="menuBtn" class="menu-btn" aria-label="Toggle menu">Menu</button>
+      <ul id="navLinks" class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">CV</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <section id="about" class="hero card">
+      <h1>Ngamkasi Nzubechukwu Daniel</h1>
+      <p class="subtitle">Mobile App Trainee Developer Applicant • B.Sc. Information Technology (300LV)</p>
+      <p>
+        Information Technology student with a strong foundation in programming, system analysis,
+        and cybersecurity concepts. Quick learner with strong analytical, communication, and
+        teamwork skills, seeking opportunities to gain practical experience in technology.
+      </p>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Technical &amp; Core Skills</h2>
+      <ul class="pill-list">
+        <li>C Programming (Basic)</li>
+        <li>C++ (Basic)</li>
+        <li>JavaScript (Basic)</li>
+        <li>HTML5 &amp; CSS3</li>
+        <li>Microsoft Office</li>
+        <li>Problem Solving</li>
+        <li>Communication</li>
+        <li>Teamwork</li>
+      </ul>
+    </section>
+
+    <section id="experience" class="card">
+      <h2>Projects &amp; Education</h2>
+      <div class="entry">
+        <h3>Student Quiz Web Application (In Progress)</h3>
+        <p class="meta">Personal Project</p>
+        <p>
+          Currently developing a web application that allows students to create accounts, select
+          their university, course of study, and level, answer course-related quiz questions, and
+          receive scores with performance feedback.
+        </p>
+      </div>
+      <div class="entry">
+        <h3>Bachelor of Science in Information Technology</h3>
+        <p class="meta">Babcock University • Level: 300LV • CGPA: 4.41</p>
+        <p>
+          Relevant Coursework: Computer Programming, Computer Architecture, Information Security,
+          System Analysis and Design, and Object-Oriented Programming.
+        </p>
+      </div>
+    </section>
+
+    <section id="gallery" class="card">
+      <h2>Gallery (Me &amp; Friends)</h2>
+      <p class="meta">Tap any photo to view it larger.</p>
+      <div class="gallery-grid">
+        <figure>
+          <img src="images/photo1.jpg" alt="Portrait of Ngamkasi Nzubechukwu Daniel" />
+          <figcaption>Solo portrait</figcaption>
+        </figure>
+        <figure>
+          <img src="images/photo2.jpg" alt="Ngamkasi Daniel on graduation" />
+          <figcaption>graduation</figcaption>
+        </figure>
+        <figure>
+          <img src="images/photo3.PNG" alt="Ngamkasi Daniel with friends " />
+          <figcaption>With friends</figcaption>
+        </figure>
+        <figure>
+          <img src="images/photo4.jpg" alt="Ngamkasi Daniel at Dental plus" />
+          <figcaption>Dental plus</figcaption>
+        </figure>
+        <figure>
+          <img src="images/photo5.jpg" alt="Ngamkasi Daniel" />
+          <figcaption>Graduation Solo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:danielngamkasi@gmail.com">danielngamkasi@gmail.com</a></p>
+      <p>Phone: <a href="tel:09039877643">09039877643</a></p>
+      <form id="contactForm" class="contact-form">
+        <label>
+          Your Name
+          <input type="text" id="senderName" required />
+        </label>
+        <label>
+          Message
+          <textarea id="senderMsg" rows="3" required></textarea>
+        </label>
+        <button type="submit" class="btn">Preview Message</button>
+        <p id="formFeedback" class="meta" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="closeLightbox" class="btn" aria-label="Close image">Close</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year"></span> Ngamkasi Nzubechukwu Daniel. Built from scratch with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
