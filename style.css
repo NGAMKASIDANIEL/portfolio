@@ -911,3 +911,109 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+/* =========================================
+   CONTACT FORM - PREMIUM UI/UX UPGRADE
+========================================= */
+
+.contact-form {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+/* Form groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.form-group label {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Input fields */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    background: #0b1426;
+    color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Placeholder text */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #718096;
+}
+
+/* Focus effect */
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #6575ff;
+    box-shadow: 0 0 0 3px rgba(101, 117, 255, 0.15);
+    background: #101b30;
+}
+
+/* Message box */
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Submit button */
+
+.contact-form button {
+    width: 100%;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(101, 117, 255, 0.25);
+}
+
+/* Form feedback message */
+
+#formFeedback {
+    font-size: 0.9rem;
+    color: #a78bfa;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .contact-form {
+        max-width: 100%;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 0.9rem;
+        font-size: 16px;
+    }
+}
