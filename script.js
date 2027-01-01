@@ -69,7 +69,11 @@ document.querySelectorAll(".gallery-grid img").forEach((img) => {
 
     lightboxImg.alt = img.alt;
 
-    lightboxCaption.textContent = img.parentElement.querySelector("figcaption").textContent;
+    const caption = img.parentElement.querySelector("figcaption");
+
+    lightboxCaption.textContent = caption
+      ? caption.textContent
+      : img.alt;
 
     lightbox.hidden = false;
 
@@ -132,41 +136,76 @@ document.addEventListener("keydown", (event) => {
 
 const contactForm = document.getElementById("contactForm");
 
+const feedback = document.getElementById("formFeedback");
+
+
 contactForm.addEventListener("submit", (event) => {
 
   event.preventDefault();
 
+  // Get visitor information
+
   const name =
     document.getElementById("senderName").value.trim();
+
+  const email =
+    document.getElementById("senderEmail").value.trim();
+
+  const subject =
+    document.getElementById("senderSubject").value.trim();
 
   const message =
     document.getElementById("senderMsg").value.trim();
 
-  const feedback =
-    document.getElementById("formFeedback");
 
+  // Validate the form
 
-  // Check that the fields are not empty
+  if (!name || !email || !subject || !message) {
 
-  if (!name || !message) {
-
-    feedback.textContent = "Please complete all fields.";
+    feedback.textContent =
+      "Please complete all fields before submitting.";
 
     return;
 
   }
 
 
-  // Prepare email
+  // Check email format
 
-  const subject = encodeURIComponent(
-    "Portfolio Message from " + name
+  const emailPattern =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(email)) {
+
+    feedback.textContent =
+      "Please enter a valid email address.";
+
+    return;
+
+  }
+
+
+  // Prepare email subject
+
+  const emailSubject = encodeURIComponent(
+    subject
   );
 
-  const body = encodeURIComponent(
+
+  // Prepare email message
+
+  const emailBody = encodeURIComponent(
+
     "Hello Daniel,\n\n" +
-    message +
-    "\n\nFrom: " + name
+
+    "You have received a new message from your portfolio.\n\n" +
+
+    "Name: " + name + "\n" +
+
+    "Email: " + email + "\n\n" +
+
+    "Message:\n" + message
+
   );
 
 
@@ -176,12 +215,14 @@ contactForm.addEventListener("submit", (event) => {
     "Opening your email application...";
 
 
-  // Open the visitor's email application
+  // Open visitor's email application
 
   window.location.href =
-    "mailto:danielngamkasi@gmail.com?subject=" +
-    subject +
-    "&body=" +
-    body;
+
+    "mailto:danielngamkasi@gmail.com" +
+
+    "?subject=" + emailSubject +
+
+    "&body=" + emailBody;
 
 });
